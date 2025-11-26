@@ -1,0 +1,133 @@
+Mike Hoegeman's change log, this is not gospel of every single change i made
+
+Dec  7 00:00 - date of my copy of elvis version 1.4
+***BUG***
+-rw-------  1 mh          16474 Dec 20 20:39 input.c
+-rw-------  1 mh          13527 Dec 20 20:47 vcmd.c
+    added indentref arg to input(). this is so autoindent works right
+    with the 'O' command. I don't know about anybody else but for me
+    this *has* to work like the standard vi since i use it constantly.
+***BUG***
+
+***BUG***
+-rw-------  1 mh          20109 Dec 20 23:14 redraw.c
+    A bug (i put a hack in to work around it.
+           see the /* HACK */ comment)
+
+    To exercise the bug do the following.
+
+	- move cursor to a line not at the top or bottom of the screen
+	- make a change (like add a couples of X's at the beginning)
+	- hit '-' to move the cursor up one line
+	- hit 'dd' (it's more obvious if the line you dd is blank)
+
+    notice that the line the cursor is on is displaying the old deleted line
+
+    it looks like smartlno is not getting readjusted properly
+***BUG***
+
+-rw-r--r--  1 mh           7618 Dec 20 10:01 elvis.ps
+    Various futzing to get ps file closer to using scalable fonts
+    misc minor tweaks
+-rw-r--r--  1 mh           1652 Dec 19 13:38 elvismug.im1
+    elvismug.im1 is a sun raster format file that has a
+    rather grainy picture of elvis. will use this for icon image when i get
+    around to it. it would be nice to get a better picture. this one came
+    from the pbm package bitmaps. It might look pretty good in
+    color/grayscale.
+-rw-r--r--  1 mh           1015 Dec 19 13:03 elvis_cps.cps
+    elvis_cps.cps file mod to get filename on icon.
+
+
+***BUG***
+-rw-r--r--  1 mh          25955 Dec 20 17:25 Makefile
+-rw-r--r--  1 mh           2525 Dec 20 17:23 tnamerec.c
+-rw-------  1 mh           5248 Dec 20 17:10 virec.c
+-rw-------  1 mh           8195 Jan  1 15:50 config.h
+-rw-------  1 mh          12876 Dec 20 13:00 tmp.c
+    Modified tmp.c virec.c config.h and added module tnamerec.c to
+    allow editing multiple instances of the same file at once. May want
+    to just put tnamerec.c into virec.c since that is the only place it
+    is used. The temp file name now has the pid of the process added on
+    to the end with a '-' in front of it (see TMPNAME in config.h).
+    Also changed the tmpfile prefix from elv to El so that a filename
+    would still fit in 14 chars (for sysV). see tnamerec.c for how
+    virec handles this change.  Added tnamerec to Makefile of course.
+    note that this won't work for DOG, etc.. but there are suitable
+    ifdefs to make it backwards compatible for those unfortunates.
+
+***BUG***
+
+-rw-------  1 mh          20089 Dec 20 22:23 redraw.c
+    replaced constant 5 in nudgecursor() with macro NUDGE_COST
+    because a move is always cheaper in PostScript than a string
+    display. this will also allow other ports to define their
+    NUDGE_COST's. should this be put in (w)config.h ??
+
+-rw-------  1 mh           8026 Dec 21 12:56 main.c
+-rw-r--r--  1 mh           2353 Dec 21 15:06 wconfig.h
+-rw-------  1 mh          13569 Dec 21 15:05 ow.c
+    Added Customflags() macro to main(), this is to allow custom
+    version of elvis to process any  version specific flags without
+    having to clutter up the standard elvis code with ifdefs's. in
+    wconfig.h the macro is defined to a no-op for the standard tty
+    version of elvis. for the openwindows version Customflags() is
+    defined to be ow_customflags in ow.c.  ow_customflags() is a good
+    reference for someone wanting to make their own Customflags()
+    function.
+
+-rw-------  1 mh          13569 Dec 21 15:05 ow.c
+-rw-------  1 mh          20227 Dec 21 14:57 redraw.c
+-rw-r--r--  1 mh           2353 Dec 21 15:06 wconfig.h
+    Made final fixes to ow termcap modules to switch to using the
+    standard termcap functions if no server is running the Ow.tty
+    global determines which display style to use.
+
+    Rearranged various ow related globals into a single structure so
+    that conversion to threads will be easier. something similar will
+    have to be done for the regular elvis globals to make it
+    threadable.
+
+-rw-------  1 mh           8026 Dec 30 21:52 main.c
+    Changed a resume_curses() call in trapint() to the Resume_curses()
+    macro front end. Somehow I missed this before. Without this fix
+    your parent shell window will wack out if type ctrl C in it after
+    starting an elvis window that is not backgrounded.
+
+-rw-r--r--  1 mh           7852 Jan  1 14:47 elvis.ps
+    Fixed a bug in the /RSR method of ElvisCanvas that left it's
+    argument on the stack, this (eventually) would cause a stack
+    overflow if you scrolled around in a file long enough
+
+-rw-------  1 mh          15041 Jan  1 18:18 ow.c
+-rw-------  1 mh          17635 Jan  1 18:23 tio.c
+-rw-r--r--  1 mh           2533 Jan  1 18:21 wconfig.h
+    isolated out the display specific parts of displaying a string
+    on the msg line into the Rendermsg and Appendmsg macro's (in wconfig.h )
+	:: for the standard termcap interface they are rendermsg
+	and appendmsg ( in tio.c )
+	:: for the OPENWINDOWS version as ow_rendermsg and ow_appendmsg
+	now in ow.c
+
+-rw-------  1 mh          16672 Jan  1 23:20 input.c
+	Replaced beep()'s with Beep()'s. this would mess up the display
+	in subtle ways by trying to render  a ^G on the display when
+	using the display version
+
+-rw-r--r--  1 mh           8580 Jan  1 23:06 elvis.ps
+-rw-------  1 mh          15544 Jan  1 20:29 ow.c
+	Put in the cQ cX cV cI cR capabilities for the OPENWINDOWS
+	version of elvis. Now the cursor changes shape when you
+	switch from insert mode to command mode to the :ex command
+	line
+
+-rw-r--r--  1 mh           8627 Jan  2 20:04 elvis.ps
+	Fixed bug that did not show up until mutiple cursor types were
+	implemented. The ST did not hide the cursor before it started
+	drawing text. this was OK with a simple block cursor because
+	the text always blanked over the of the old cursor completely.
+
+-rw-------  1 mh          16880 Jan  4 00:31 input.c
+	Fixed up autoindent a little more to make work work pretty much
+	like the real vi. this was just a 4 or 5 line change below the
+	interactive loop in input() see the MCH comment

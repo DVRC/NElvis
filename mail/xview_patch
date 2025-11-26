@@ -1,0 +1,18 @@
+Here is a shar file which is an update to my NeWS version of elvis
+which i posted a week or so ago. This update allows pasting from the
+xview shelf selection buffer. Just paste from the named buffer x
+
+e.g. this..
+		"xp
+or this..
+		"xP
+
+To get whatever is in the xview shelf selection. I found myself wanting
+to paste stuff from xview into elvis. I found it was pretty easy to do
+so I put it in. A note: If you are in dumb tty mode you'll get a "can't
+paste from xview" on the message line. Cutting to xview is not present
+as it is somewhat more involved but I'll get around to it eventually.
+
+-mike hoegeman, mh@roger.imsd.contel.com
+
+p.s. You may have to tweak around with the makefile a bit
